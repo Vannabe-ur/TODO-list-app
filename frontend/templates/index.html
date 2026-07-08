@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>todo.sh</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="terminal">
+    <div class="titlebar">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+      <span>todo.sh — 62x20</span>
+    </div>
+    <div class="screen">
+      <div class="prompt-line">
+        <span class="prompt-label">todo$</span>
+        <input type="text" id="task-input" placeholder="add a task and hit enter">
+        <div class="cursor"></div>
+      </div>
+      <div class="error-msg" id="error-msg"></div>
+      <div class="search-line">
+        <span class="prompt-label">grep</span>
+        <input type="text" id="search-input" placeholder="filter tasks...">
+      </div>
+      <div class="list-header">ls -la ./tasks</div>
+      <div id="todo-list"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
