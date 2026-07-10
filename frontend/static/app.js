@@ -2,6 +2,7 @@ const listEl = document.getElementById('todo-list');
 const inputEl = document.getElementById('task-input');
 const errorEl = document.getElementById('error-msg');
 const searchEl = document.getElementById('search-input');
+const saveBtn = document.getElementById('save-btn');
 
 let allTodos = [];
 
@@ -77,12 +78,21 @@ async function deleteTodo(id) {
   fetchTodos();
 }
 
+function submitTask() {
+  const value = inputEl.value.trim();
+  if (value === '') return;
+  addTodo(value);
+  inputEl.value = '';
+  inputEl.focus();
+}
+
 inputEl.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && inputEl.value.trim() !== '') {
-    addTodo(inputEl.value.trim());
-    inputEl.value = '';
+  if (e.key === 'Enter') {
+    submitTask();
   }
 });
+
+saveBtn.addEventListener('click', submitTask);
 
 searchEl.addEventListener('input', applyFilter);
 

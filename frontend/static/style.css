@@ -13,7 +13,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 24px 16px;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
 }
 
 .terminal {
@@ -51,7 +53,7 @@ body {
 }
 
 .screen {
-  padding: 20px 22px 24px;
+  padding: 20px 18px 24px;
 }
 
 .prompt-line {
@@ -99,6 +101,7 @@ body {
 
 #task-input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
@@ -107,7 +110,6 @@ body {
   font-size: 14px;
   caret-color: #33ff66;
 }
-
 #task-input::placeholder {
   color: #3a4d3d;
 }
@@ -191,4 +193,38 @@ body {
   min-height: 16px;
   margin-top: -8px;
   margin-bottom: 10px;
+}
+
+.save-btn {
+  margin-left: 10px;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  border: 1px solid #33ff66;
+  background: transparent;
+  color: #33ff66;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.save-btn:hover {
+  background: #33ff66;
+  color: #0a0f0a;
+}
+
+.save-btn:active {
+  transform: scale(0.94);
+}
+
+.save-btn:disabled {
+  border-color: #2a3d2c;
+  color: #2a3d2c;
+  cursor: default;
 }
