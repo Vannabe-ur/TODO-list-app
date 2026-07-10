@@ -2,6 +2,8 @@
 
 A simple and elegant TODO list application with a Flask backend and modern web frontend.
 
+🤖 **Test:** https://wc9wlffk-5000.asse.devtunnels.ms/
+
 ## Features
 
 - ✅ Create, read, update, and delete tasks
@@ -41,7 +43,7 @@ TODO-list/
 1. Clone or download the repository
 2. Install dependencies:
    ```bash
-   uv pip install -r requirements.txt
+   uv sync
    ```
 
 ## Usage
